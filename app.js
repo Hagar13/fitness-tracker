@@ -1,5 +1,5 @@
 // app.js - client for Matt's Fitness Tracker (sporty dark theme)
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxYQywq8IrUy-SosqDbP7gy7iga7YqtJ64eBN4HKj99j4ok6v72ONiN_12TWF6S4CfQ/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxYD6nAD5KAYjErvrv78-dsVm3sNsYh_ntR0j3dTuDhjtVSuCq1NQWsz0jigRH9-D92/exec";
 const SECRET = "matt2025secret";
 
 // UI elements
