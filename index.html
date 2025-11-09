@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matt's Fitness Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+  <header class="app-header">
+    <div class="title">Matt's Fitness Tracker</div>
+    <div class="subtitle">Log sets · View history · Syncs to Google Sheet</div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="log">Workout Log</button>
+      <button class="tab-button" data-tab="history">History</button>
+    </nav>
+
+    <section id="tab-log" class="tab active">
+      <div class="card">
+        <label>Workout</label>
+        <select id="workoutDay" class="full">
+          <option>Workout A</option>
+          <option>Workout B</option>
+          <option>Workout C</option>
+        </select>
+
+        <label>Exercise</label>
+        <select id="exercise" class="full">
+          <option>Goblet Squat</option>
+          <option>Dumbbell Bench Press</option>
+          <option>Lat Pulldown</option>
+          <option>Dumbbell Romanian Deadlift</option>
+          <option>Plank</option>
+          <option>Walking Lunges</option>
+          <option>Seated Row</option>
+          <option>Overhead Dumbbell Press</option>
+          <option>Cable Woodchop</option>
+          <option>Glute Bridge</option>
+          <option>Leg Press</option>
+          <option>Push-Ups</option>
+          <option>One-Arm Row</option>
+          <option>Lateral Raises</option>
+          <option>Hanging Knee Raises</option>
+          <option>Other</option>
+        </select>
+
+        <div class="row">
+          <div class="col">
+            <label>Set #</label>
+            <input id="setNumber" type="number" min="1" value="1" />
+          </div>
+          <div class="col">
+            <label>Reps</label>
+            <input id="reps" type="number" min="0" value="10" />
+          </div>
+          <div class="col">
+            <label>Weight</label>
+            <input id="weight" type="text" placeholder="lbs / bodyweight / N/A" />
+          </div>
+        </div>
+
+        <label>Notes (optional)</label>
+        <textarea id="notes" rows="2" placeholder="e.g. felt strong, form notes"></textarea>
+
+        <button id="submitBtn" class="btn-primary">Log Set</button>
+        <button id="markComplete" class="btn-ghost">Mark Workout Complete</button>
+
+        <div id="status" class="status"></div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab">
+      <div class="card history-card">
+        <div class="history-controls">
+          <label>Show last</label>
+          <select id="historyLimit">
+            <option value="20">20</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <button id="refreshHistory" class="btn-ghost">Refresh</button>
+        </div>
+        <div id="historyList" class="history-list">Loading…</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div id="lastSync">Not yet synced</div>
+    <div class="small">Tip: Add to Home Screen for app experience</div>
+  </footer>
+
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
+  // tab switching
+  document.querySelectorAll('.tab-button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
